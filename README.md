@@ -44,7 +44,10 @@ tempero-verde/
 | Imagens | Carrossel e cartões (`public/img`) |
 | Cartões explicativos | Seção "Dicas de cozinha" |
 | Modo escuro/claro | Botão 🌙/☀️ no cabeçalho (fica salvo no navegador) |
-| Rodapé | Final das páginas |
+| Rodapé | Rodapé completo com 4 colunas e borda ondulada |
+| Abas extras | "Receita da semana" com abas Ingredientes / Modo de preparo / Dica |
+| Galeria de imagens | Seção "Da nossa cozinha" (grade com a 1ª imagem maior) |
+| Favoritas | Botão ❤️ nos cartões, salvo no `localStorage`, com aba própria |
 | Página de login | `login.html` |
 | Aba de acessibilidade | Botão ♿ no canto: aumentar/diminuir fonte, alto contraste |
 
@@ -60,8 +63,17 @@ tempero-verde/
 9. **Servidor (Node.js)**: com o módulo `http` criei 3 rotas: `GET /api/receitas`, `POST /api/contato` e `POST /api/login`. O resto das URLs entrega os arquivos da pasta `public`.
 10. **Login**: a página envia e-mail e senha para o servidor, que confere com o usuário de teste.
 
+## Identidade visual: "caderno de receitas"
+- Títulos escritos à mão (fonte **Caveat**) e texto em **Nunito**, que é fácil de ler.
+- Cartões de receita parecem **fichas presas com fita adesiva**, com linhas de caderno feitas com `repeating-linear-gradient`.
+- Dicas parecem **bilhetes com alfinete**, como os da porta da geladeira.
+- O carrossel parece uma foto colada, levemente torta (`rotate`).
+- Os detalhes decorativos (fita, alfinete, borda ondulada) são feitos com `::before` no CSS, sem imagens extras.
+- Cores: verde manjericão `#23452D`, bege papel `#EFE6D2`, kraft `#D9C7A3`, mostarda `#C98A1B` e verde folha `#5E8F62`.
+
 ## Acessibilidade (WCAG 2.1)
-- Contraste do texto: verde `#2E5E3E` sobre bege `#F5EFE0` ≈ **6,6:1** (passa no nível AA; o texto comum `#1F2A22` no bege chega a **13:1**, nível AAA). No modo escuro, `#8FC79A` sobre `#1C2420` ≈ **8,2:1**.
+- Contraste do texto: verde `#23452D` sobre bege `#EFE6D2` ≈ **8,6:1** (AAA). Botões: texto claro no verde ≈ **10,5:1**. Selos: texto escuro na mostarda ≈ **5,1:1** (AA). Modo escuro: `#9CCBA2` sobre `#17221B` ≈ **9:1**.
+- `prefers-reduced-motion`: desliga animações para quem pede menos movimento.
 - `alt` em todas as imagens; `label` em todos os campos.
 - Link "Pular para o conteúdo" e foco visível para quem usa teclado.
 - `aria-label`, `aria-live` (avisos lidos por leitores de tela) e `aria-expanded`.

@@ -3,21 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tempero Verde - Receitas simples para o dia a dia</title>
+  <title>Tempero Verde - O caderno de receitas da casa</title>
+  <!-- Fontes do Google: Caveat (letra de mão) e Nunito (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Link para pular direto ao conteúdo (acessibilidade WCAG) -->
   <a href="#conteudo" class="pular">Pular para o conteúdo</a>
 
   <!-- CABEÇALHO -->
   <header class="cabecalho">
-    <a href="index.html" class="logo">🌿 Tempero Verde</a>
+    <a href="index.html" class="logo"><img src="img/folha.svg" alt="" class="logo-folha"> Tempero Verde</a>
     <nav aria-label="Menu principal">
       <a href="#receitas">Receitas</a>
+      <a href="#semana">Receita da semana</a>
+      <a href="#galeria">Galeria</a>
       <a href="#dicas">Dicas</a>
       <a href="#contato">Contato</a>
-      <a href="login.html">Entrar</a>
+      <a href="login.html" class="nav-entrar">Entrar</a>
     </nav>
     <button id="btnTema" class="botao-tema" aria-label="Alternar modo claro/escuro">🌙</button>
   </header>
@@ -34,79 +38,151 @@
   </aside>
 
   <main id="conteudo">
-    <!-- CARROSSEL DE IMAGENS -->
-    <section class="carrossel" aria-label="Destaques">
-      <div class="slides">
-        <figure class="slide ativo">
-          <img src="img/slide1.svg" alt="Ilustração de uma salada verde">
-          <figcaption>Receitas leves e saudáveis</figcaption>
-        </figure>
-        <figure class="slide">
-          <img src="img/slide2.svg" alt="Ilustração de uma fatia de bolo">
-          <figcaption>Doces para adoçar o seu dia</figcaption>
-        </figure>
-        <figure class="slide">
-          <img src="img/slide3.svg" alt="Ilustração de uma panela de sopa">
-          <figcaption>Pratos quentinhos e caseiros</figcaption>
-        </figure>
+    <!-- CAPA (HERO): título escrito à mão com folhas decorativas -->
+    <section class="capa">
+      <img src="img/folha.svg" alt="" class="folha folha-1">
+      <img src="img/folha.svg" alt="" class="folha folha-2">
+      <div class="capa-texto">
+        <h1>O caderno de receitas<br>da nossa cozinha</h1>
+        <p>Receitas caseiras, testadas e explicadas passo a passo, para quem quer cozinhar sem complicação.</p>
+        <a href="#receitas" class="botao">Ver receitas</a>
       </div>
-      <button class="seta anterior" id="anterior" aria-label="Slide anterior">‹</button>
-      <button class="seta proximo" id="proximo" aria-label="Próximo slide">›</button>
-      <div class="bolinhas" id="bolinhas"></div>
+
+      <!-- CARROSSEL DE IMAGENS -->
+      <div class="carrossel" aria-label="Destaques">
+        <figure class="slide ativo">
+          <img src="img/slide1.svg" alt="Ilustração de salada com abacate">
+          <figcaption>Leves e saudáveis</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="img/slide2.svg" alt="Ilustração de bolo com morangos">
+          <figcaption>Doces de domingo</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="img/slide3.svg" alt="Ilustração de sopa de legumes">
+          <figcaption>Pratos quentinhos</figcaption>
+        </figure>
+        <button class="seta anterior" id="anterior" aria-label="Slide anterior">‹</button>
+        <button class="seta proximo" id="proximo" aria-label="Próximo slide">›</button>
+        <div class="bolinhas" id="bolinhas"></div>
+      </div>
     </section>
 
-    <!-- RECEITAS: ABAS + PESQUISA + CARTÕES -->
+    <!-- RECEITAS: PESQUISA + ABAS + CARTÕES (fichas de receita) -->
     <section id="receitas" class="secao">
-      <h1>Encontre sua próxima receita</h1>
+      <h2>Encontre sua próxima receita</h2>
       <p class="subtitulo">Pesquise pelo nome ou escolha uma categoria.</p>
 
-      <label for="pesquisa" class="visualmente-oculto">Pesquisar receita</label>
-      <input type="search" id="pesquisa" placeholder="🔍 Ex.: bolo, salada..." >
-
-      <div class="abas" role="tablist" aria-label="Categorias">
-        <button class="aba ativa" data-categoria="todas" role="tab" aria-selected="true">Todas</button>
-        <button class="aba" data-categoria="doce" role="tab" aria-selected="false">Doces</button>
-        <button class="aba" data-categoria="salgado" role="tab" aria-selected="false">Salgados</button>
-        <button class="aba" data-categoria="vegetariano" role="tab" aria-selected="false">Vegetarianos</button>
+      <div class="busca">
+        <label for="pesquisa" class="visualmente-oculto">Pesquisar receita</label>
+        <input type="search" id="pesquisa" placeholder="🔍 Ex.: bolo, salada...">
       </div>
 
-      <!-- Os cartões são criados pelo script.js -->
+      <div class="abas" role="tablist" aria-label="Categorias">
+        <button class="aba ativa" data-categoria="todas" role="tab" aria-selected="true">🍽️ Todas</button>
+        <button class="aba" data-categoria="doce" role="tab" aria-selected="false">🍰 Doces</button>
+        <button class="aba" data-categoria="salgado" role="tab" aria-selected="false">🥘 Salgados</button>
+        <button class="aba" data-categoria="vegetariano" role="tab" aria-selected="false">🥦 Vegetarianos</button>
+        <button class="aba" data-categoria="favoritas" role="tab" aria-selected="false">❤️ Favoritas</button>
+      </div>
+
       <div id="listaCartoes" class="grade"></div>
-      <p id="semResultado" class="sem-resultado" hidden>Nenhuma receita encontrada 😕</p>
+      <p id="semResultado" class="sem-resultado" hidden>Nenhuma receita com esse nome. Tente outra palavra ou escolha "Todas".</p>
     </section>
 
-    <!-- CARTÕES EXPLICATIVOS -->
+    <!-- RECEITA DA SEMANA: ABAS DE CONTEÚDO -->
+    <section id="semana" class="secao semana">
+      <div class="semana-imagem">
+        <img src="img/bolo.svg" alt="Ilustração de bolo de cenoura">
+        <span class="selo">Receita da semana</span>
+      </div>
+      <div class="semana-texto">
+        <h2>Bolo de cenoura com cobertura de chocolate</h2>
+        <div class="abas abas-semana" role="tablist" aria-label="Partes da receita">
+          <button class="aba-semana ativa" data-painel="painel-ingredientes" role="tab" aria-selected="true">Ingredientes</button>
+          <button class="aba-semana" data-painel="painel-preparo" role="tab" aria-selected="false">Modo de preparo</button>
+          <button class="aba-semana" data-painel="painel-dica" role="tab" aria-selected="false">Dica da casa</button>
+        </div>
+        <div id="painel-ingredientes" class="painel-semana" role="tabpanel">
+          <ul class="lista-pontilhada">
+            <li>3 cenouras médias</li>
+            <li>3 ovos</li>
+            <li>1 xícara de óleo</li>
+            <li>2 xícaras de açúcar</li>
+            <li>2 xícaras de farinha de trigo</li>
+            <li>1 colher (sopa) de fermento</li>
+          </ul>
+        </div>
+        <div id="painel-preparo" class="painel-semana" role="tabpanel" hidden>
+          <ol class="passos">
+            <li>Bata no liquidificador as cenouras, os ovos e o óleo.</li>
+            <li>Misture com o açúcar e a farinha em uma tigela.</li>
+            <li>Adicione o fermento e mexa devagar.</li>
+            <li>Asse em forno a 180 °C por cerca de 40 minutos.</li>
+          </ol>
+        </div>
+        <div id="painel-dica" class="painel-semana" role="tabpanel" hidden>
+          <p class="nota">Faça o teste do palito: espete no meio do bolo. Se sair limpo, está pronto!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA DE IMAGENS -->
+    <section id="galeria" class="secao">
+      <h2>Da nossa cozinha</h2>
+      <p class="subtitulo">Ingredientes que mais usamos nas receitas.</p>
+      <div class="galeria">
+        <figure><img src="img/galeria1.svg" alt="Tomate"><figcaption>Tomate</figcaption></figure>
+        <figure><img src="img/galeria2.svg" alt="Queijo"><figcaption>Queijo</figcaption></figure>
+        <figure><img src="img/galeria3.svg" alt="Pão"><figcaption>Pão</figcaption></figure>
+        <figure><img src="img/galeria4.svg" alt="Azeitona"><figcaption>Azeitona</figcaption></figure>
+        <figure><img src="img/galeria5.svg" alt="Limão"><figcaption>Limão</figcaption></figure>
+        <figure><img src="img/galeria6.svg" alt="Pimenta"><figcaption>Pimenta</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- CARTÕES EXPLICATIVOS (bilhetes presos na geladeira) -->
     <section id="dicas" class="secao">
       <h2>Dicas de cozinha</h2>
-      <div class="grade">
-        <article class="cartao-dica">
+      <div class="grade grade-dicas">
+        <article class="bilhete">
           <span class="icone" aria-hidden="true">🧂</span>
           <h3>Tempere aos poucos</h3>
           <p>Coloque o sal em pequenas quantidades e prove. É mais fácil adicionar do que tirar.</p>
         </article>
-        <article class="cartao-dica">
+        <article class="bilhete">
           <span class="icone" aria-hidden="true">🔪</span>
           <h3>Organize antes</h3>
-          <p>Separe e corte todos os ingredientes antes de ligar o fogão. Isso evita queimar a comida.</p>
+          <p>Separe e corte todos os ingredientes antes de ligar o fogão. Assim nada queima.</p>
         </article>
-        <article class="cartao-dica">
+        <article class="bilhete">
           <span class="icone" aria-hidden="true">❄️</span>
           <h3>Congele porções</h3>
-          <p>Faça uma quantidade maior e congele em potes. Você economiza tempo durante a semana.</p>
+          <p>Faça uma quantidade maior e congele em potes. Você ganha tempo durante a semana.</p>
         </article>
       </div>
     </section>
 
     <!-- CONTATO COM FORMULÁRIO -->
-    <section id="contato" class="secao">
-      <h2>Fale com a gente</h2>
-      <p class="subtitulo">Mande uma sugestão de receita ou dúvida.</p>
+    <section id="contato" class="secao contato">
+      <div class="contato-texto">
+        <h2>Mande sua receita</h2>
+        <p>Tem uma receita de família ou uma dúvida? Escreva para a gente. As melhores sugestões entram no caderno!</p>
+        <img src="img/folha.svg" alt="" class="contato-folha">
+      </div>
       <form id="formContato" class="formulario" novalidate>
         <label for="nome">Nome</label>
         <input type="text" id="nome" name="nome" required>
 
         <label for="email">E-mail</label>
         <input type="email" id="email" name="email" required>
+
+        <label for="assunto">Assunto</label>
+        <select id="assunto" name="assunto">
+          <option>Sugestão de receita</option>
+          <option>Dúvida</option>
+          <option>Outro</option>
+        </select>
 
         <label for="mensagem">Mensagem</label>
         <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
@@ -124,14 +200,44 @@
       <h2 id="modalTitulo"></h2>
       <p id="modalTempo"></p>
       <h3>Ingredientes</h3>
-      <ul id="modalIngredientes"></ul>
+      <ul id="modalIngredientes" class="lista-pontilhada"></ul>
     </div>
   </div>
 
-  <!-- RODAPÉ -->
+  <!-- RODAPÉ COMPLETO -->
   <footer class="rodape">
-    <p>🌿 Tempero Verde &copy; 2026 — Projeto Final de Desenvolvimento de Interfaces</p>
-    <p><a href="#receitas">Receitas</a> · <a href="#dicas">Dicas</a> · <a href="#contato">Contato</a> · <a href="login.html">Login</a></p>
+    <div class="rodape-colunas">
+      <div>
+        <p class="rodape-logo">Tempero Verde</p>
+        <p>O caderno de receitas da nossa cozinha. Projeto Final de Desenvolvimento de Interfaces 2026.</p>
+      </div>
+      <div>
+        <h3>Navegue</h3>
+        <ul>
+          <li><a href="#receitas">Receitas</a></li>
+          <li><a href="#semana">Receita da semana</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Categorias</h3>
+        <ul>
+          <li>Doces</li>
+          <li>Salgados</li>
+          <li>Vegetarianos</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Siga a gente</h3>
+        <p class="redes">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+          <a href="#" aria-label="Pinterest">📌</a>
+        </p>
+      </div>
+    </div>
+    <p class="rodape-final">&copy; 2026 Tempero Verde. Feito com HTML, CSS, JavaScript e Node.js.</p>
   </footer>
 
   <script src="script.js"></script>

@@ -1,10 +1,5 @@
-// =========================================
-// TEMPERO VERDE - script.js
-// Este mesmo arquivo é usado no index.html e no login.html.
-// Cada parte verifica se o elemento existe antes de usar.
-// =========================================
 
-// ---------- 1. MODO CLARO / ESCURO ----------
+//  1. MODO CLARO / ESCURO
 const btnTema = document.getElementById("btnTema");
 
 // Se o usuário já escolheu o modo escuro antes, aplica de novo
@@ -90,6 +85,8 @@ const listaCartoes = document.getElementById("listaCartoes");
 if (listaCartoes) {
   let receitas = [];
   let categoriaAtual = "todas";
+  // Lista de favoritas salva no navegador (ex.: [1, 4])
+  let favoritas = JSON.parse(localStorage.getItem("favoritas")) || [];
 
   // Busca as receitas no servidor Node.js
   fetch("/api/receitas")
@@ -107,7 +104,8 @@ if (listaCartoes) {
 
     // Filtra pela categoria e pelo texto digitado
     const filtradas = receitas.filter(function (r) {
-      const passaCategoria = categoriaAtual === "todas" || r.categorias.includes(categoriaAtual);
+      let passaCategoria = categoriaAtual === "todas" || r.categorias.includes(categoriaAtual);
+      if (categoriaAtual === "favoritas") passaCategoria = favoritas.includes(r.id);
       const passaTexto = r.nome.toLowerCase().includes(texto);
       return passaCategoria && passaTexto;
     });
@@ -121,13 +119,30 @@ if (listaCartoes) {
             <span class="etiqueta">${r.categorias[0]}</span>
             <h3>${r.nome}</h3>
             <p>⏱️ ${r.tempo}</p>
-            <button class="botao" onclick="abrirModal(${r.id})">Ver ingredientes</button>
+            <div class="cartao-acoes">
+              <button class="botao" onclick="abrirModal(${r.id})">Ver ingredientes</button>
+              <button class="favorito" onclick="favoritar(${r.id})"
+                aria-pressed="${favoritas.includes(r.id)}" aria-label="Favoritar ${r.nome}">
+                ${favoritas.includes(r.id) ? "❤️" : "🤍"}
+              </button>
+            </div>
           </div>
         </article>`;
     });
 
     document.getElementById("semResultado").hidden = filtradas.length > 0;
   }
+
+  // Marca ou desmarca uma receita como favorita
+  window.favoritar = function (id) {
+    if (favoritas.includes(id)) {
+      favoritas = favoritas.filter(function (f) { return f !== id; }); // remove
+    } else {
+      favoritas.push(id); // adiciona
+    }
+    localStorage.setItem("favoritas", JSON.stringify(favoritas));
+    mostrarCartoes();
+  };
 
   // Pesquisa enquanto o usuário digita
   document.getElementById("pesquisa").addEventListener("input", mostrarCartoes);
@@ -165,6 +180,23 @@ if (listaCartoes) {
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharModal(); });
 }
 
+// ---------- 5b. ABAS DA RECEITA DA SEMANA ----------
+// Cada aba tem data-painel com o id do painel que ela mostra.
+document.querySelectorAll(".aba-semana").forEach(function (aba) {
+  aba.addEventListener("click", function () {
+    // esconde todos os painéis e desmarca todas as abas
+    document.querySelectorAll(".painel-semana").forEach(function (p) { p.hidden = true; });
+    document.querySelectorAll(".aba-semana").forEach(function (a) {
+      a.classList.remove("ativa");
+      a.setAttribute("aria-selected", "false");
+    });
+    // mostra só o painel da aba clicada
+    document.getElementById(aba.dataset.painel).hidden = false;
+    aba.classList.add("ativa");
+    aba.setAttribute("aria-selected", "true");
+  });
+});
+
 // ---------- 6. FORMULÁRIO DE CONTATO ----------
 const formContato = document.getElementById("formContato");
 if (formContato) {
@@ -174,6 +206,7 @@ if (formContato) {
     const dados = {
       nome: document.getElementById("nome").value.trim(),
       email: document.getElementById("email").value.trim(),
+      assunto: document.getElementById("assunto").value,
       mensagem: document.getElementById("mensagem").value.trim()
     };
 
