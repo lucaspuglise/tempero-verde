@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tempero Verde - Receitas simples para o dia a dia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Link para pular direto ao conteúdo (acessibilidade WCAG) -->
+  <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+
+  <!-- CABEÇALHO -->
+  <header class="cabecalho">
+    <a href="index.html" class="logo">🌿 Tempero Verde</a>
+    <nav aria-label="Menu principal">
+      <a href="#receitas">Receitas</a>
+      <a href="#dicas">Dicas</a>
+      <a href="#contato">Contato</a>
+      <a href="login.html">Entrar</a>
+    </nav>
+    <button id="btnTema" class="botao-tema" aria-label="Alternar modo claro/escuro">🌙</button>
+  </header>
+
+  <!-- ABA DE ACESSIBILIDADE -->
+  <aside class="acessibilidade" aria-label="Opções de acessibilidade">
+    <button id="btnAcess" aria-expanded="false" aria-controls="painelAcess">♿ Acessibilidade</button>
+    <div id="painelAcess" class="painel" hidden>
+      <button id="aumentarFonte">A+ Aumentar fonte</button>
+      <button id="diminuirFonte">A- Diminuir fonte</button>
+      <button id="altoContraste">◐ Alto contraste</button>
+      <button id="resetar">↺ Restaurar padrão</button>
+    </div>
+  </aside>
+
+  <main id="conteudo">
+    <!-- CARROSSEL DE IMAGENS -->
+    <section class="carrossel" aria-label="Destaques">
+      <div class="slides">
+        <figure class="slide ativo">
+          <img src="img/slide1.svg" alt="Ilustração de uma salada verde">
+          <figcaption>Receitas leves e saudáveis</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="img/slide2.svg" alt="Ilustração de uma fatia de bolo">
+          <figcaption>Doces para adoçar o seu dia</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="img/slide3.svg" alt="Ilustração de uma panela de sopa">
+          <figcaption>Pratos quentinhos e caseiros</figcaption>
+        </figure>
+      </div>
+      <button class="seta anterior" id="anterior" aria-label="Slide anterior">‹</button>
+      <button class="seta proximo" id="proximo" aria-label="Próximo slide">›</button>
+      <div class="bolinhas" id="bolinhas"></div>
+    </section>
+
+    <!-- RECEITAS: ABAS + PESQUISA + CARTÕES -->
+    <section id="receitas" class="secao">
+      <h1>Encontre sua próxima receita</h1>
+      <p class="subtitulo">Pesquise pelo nome ou escolha uma categoria.</p>
+
+      <label for="pesquisa" class="visualmente-oculto">Pesquisar receita</label>
+      <input type="search" id="pesquisa" placeholder="🔍 Ex.: bolo, salada..." >
+
+      <div class="abas" role="tablist" aria-label="Categorias">
+        <button class="aba ativa" data-categoria="todas" role="tab" aria-selected="true">Todas</button>
+        <button class="aba" data-categoria="doce" role="tab" aria-selected="false">Doces</button>
+        <button class="aba" data-categoria="salgado" role="tab" aria-selected="false">Salgados</button>
+        <button class="aba" data-categoria="vegetariano" role="tab" aria-selected="false">Vegetarianos</button>
+      </div>
+
+      <!-- Os cartões são criados pelo script.js -->
+      <div id="listaCartoes" class="grade"></div>
+      <p id="semResultado" class="sem-resultado" hidden>Nenhuma receita encontrada 😕</p>
+    </section>
+
+    <!-- CARTÕES EXPLICATIVOS -->
+    <section id="dicas" class="secao">
+      <h2>Dicas de cozinha</h2>
+      <div class="grade">
+        <article class="cartao-dica">
+          <span class="icone" aria-hidden="true">🧂</span>
+          <h3>Tempere aos poucos</h3>
+          <p>Coloque o sal em pequenas quantidades e prove. É mais fácil adicionar do que tirar.</p>
+        </article>
+        <article class="cartao-dica">
+          <span class="icone" aria-hidden="true">🔪</span>
+          <h3>Organize antes</h3>
+          <p>Separe e corte todos os ingredientes antes de ligar o fogão. Isso evita queimar a comida.</p>
+        </article>
+        <article class="cartao-dica">
+          <span class="icone" aria-hidden="true">❄️</span>
+          <h3>Congele porções</h3>
+          <p>Faça uma quantidade maior e congele em potes. Você economiza tempo durante a semana.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTATO COM FORMULÁRIO -->
+    <section id="contato" class="secao">
+      <h2>Fale com a gente</h2>
+      <p class="subtitulo">Mande uma sugestão de receita ou dúvida.</p>
+      <form id="formContato" class="formulario" novalidate>
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+        <button type="submit" class="botao">Enviar mensagem</button>
+        <p id="avisoContato" class="aviso" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- JANELA (MODAL) COM DETALHES DA RECEITA -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <button id="fecharModal" class="fechar" aria-label="Fechar">✕</button>
+      <h2 id="modalTitulo"></h2>
+      <p id="modalTempo"></p>
+      <h3>Ingredientes</h3>
+      <ul id="modalIngredientes"></ul>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <p>🌿 Tempero Verde &copy; 2026 — Projeto Final de Desenvolvimento de Interfaces</p>
+    <p><a href="#receitas">Receitas</a> · <a href="#dicas">Dicas</a> · <a href="#contato">Contato</a> · <a href="login.html">Login</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

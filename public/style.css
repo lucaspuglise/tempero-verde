@@ -1,0 +1,208 @@
+/* =========================================
+   TEMPERO VERDE - Folha de estilos
+   Paleta: verde (natureza, saúde) + bege (aconchego, comida caseira)
+   ========================================= */
+
+/* ---------- 1. Variáveis de cor (modo claro) ---------- */
+:root {
+  --fundo: #F5EFE0;        /* bege claro */
+  --superficie: #FFFFFF;   /* cartões */
+  --texto: #1F2A22;        /* quase preto esverdeado */
+  --primaria: #2E5E3E;     /* verde escuro (contraste 6,6:1 no bege - WCAG AA) */
+  --secundaria: #C9A46A;   /* bege dourado (detalhes) */
+  --borda: #D8CCAE;
+  --texto-botao: #FFFFFF;
+  --tamanho-fonte: 16px;
+}
+
+/* ---------- 2. Modo escuro ---------- */
+body.escuro {
+  --fundo: #1C2420;
+  --superficie: #26302A;
+  --texto: #EDE6D6;
+  --primaria: #8FC79A;     /* verde claro (contraste 8,2:1 no fundo escuro) */
+  --secundaria: #D9B77E;
+  --borda: #3A463E;
+  --texto-botao: #1C2420;
+}
+
+/* ---------- 3. Alto contraste ---------- */
+body.contraste {
+  --fundo: #000000;
+  --superficie: #000000;
+  --texto: #FFFFFF;
+  --primaria: #FFFF00;
+  --secundaria: #FFFF00;
+  --borda: #FFFFFF;
+  --texto-botao: #000000;
+}
+
+/* ---------- 4. Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: var(--tamanho-fonte); scroll-behavior: smooth; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+
+a { color: var(--primaria); }
+
+/* Foco visível para quem navega pelo teclado (WCAG 2.4.7) */
+:focus-visible { outline: 3px solid var(--secundaria); outline-offset: 2px; }
+
+.pular {
+  position: absolute; left: -999px; top: 0;
+  background: var(--primaria); color: var(--texto-botao); padding: 8px;
+}
+.pular:focus { left: 8px; z-index: 100; }
+
+.visualmente-oculto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+
+/* ---------- 5. Cabeçalho ---------- */
+.cabecalho {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 1rem; padding: 1rem 5%;
+  background: var(--superficie); border-bottom: 3px solid var(--primaria);
+  position: sticky; top: 0; z-index: 10;
+}
+.logo { font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+.cabecalho nav a { margin: 0 0.6rem; text-decoration: none; font-weight: 600; }
+.cabecalho nav a:hover { text-decoration: underline; }
+
+.botao-tema {
+  font-size: 1.3rem; background: none; border: 2px solid var(--primaria);
+  border-radius: 50%; width: 44px; height: 44px; cursor: pointer;
+}
+
+/* ---------- 6. Aba de acessibilidade ---------- */
+.acessibilidade { position: fixed; right: 0; bottom: 20px; z-index: 20; text-align: right; }
+.acessibilidade > button,
+.painel button {
+  display: block; width: 100%; margin-top: 4px; padding: 10px 14px;
+  background: var(--primaria); color: var(--texto-botao);
+  border: none; border-radius: 8px 0 0 8px; cursor: pointer; font-size: 0.95rem;
+}
+.painel { background: var(--superficie); padding: 8px; border: 1px solid var(--borda); }
+
+/* ---------- 7. Carrossel ---------- */
+.carrossel { position: relative; max-width: 1000px; margin: 2rem auto; overflow: hidden; border-radius: 16px; }
+.slide { display: none; position: relative; }
+.slide.ativo { display: block; animation: aparecer 0.6s; }
+.slide img { width: 100%; display: block; }
+.slide figcaption {
+  position: absolute; bottom: 0; width: 100%; padding: 1rem;
+  background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 1.3rem; text-align: center;
+}
+@keyframes aparecer { from { opacity: 0.3; } to { opacity: 1; } }
+
+.seta {
+  position: absolute; top: 45%; transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.55); color: #fff; border: none;
+  font-size: 2rem; width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+}
+.anterior { left: 10px; }
+.proximo { right: 10px; }
+
+.bolinhas { position: absolute; top: 12px; width: 100%; text-align: center; }
+.bolinhas button {
+  width: 14px; height: 14px; margin: 0 4px; border-radius: 50%;
+  border: 2px solid #fff; background: transparent; cursor: pointer;
+}
+.bolinhas button.ativa { background: #fff; }
+
+/* ---------- 8. Seções ---------- */
+.secao { max-width: 1100px; margin: 3rem auto; padding: 0 5%; }
+h1, h2 { color: var(--primaria); margin-bottom: 0.5rem; }
+.subtitulo { margin-bottom: 1.2rem; }
+
+#pesquisa {
+  width: 100%; padding: 12px 16px; font-size: 1rem;
+  border: 2px solid var(--borda); border-radius: 30px;
+  background: var(--superficie); color: var(--texto);
+}
+
+/* ---------- 9. Abas ---------- */
+.abas { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.2rem 0; }
+.aba {
+  padding: 8px 18px; border: 2px solid var(--primaria); border-radius: 20px;
+  background: transparent; color: var(--primaria); cursor: pointer; font-weight: 600;
+}
+.aba.ativa, .aba:hover { background: var(--primaria); color: var(--texto-botao); }
+
+/* ---------- 10. Cartões ---------- */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+
+.cartao, .cartao-dica {
+  background: var(--superficie); border: 1px solid var(--borda);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+}
+.cartao:hover, .cartao-dica:hover { transform: translateY(-5px); }
+.cartao img { width: 100%; height: 160px; object-fit: cover; }
+.cartao-corpo { padding: 1rem; }
+.etiqueta {
+  display: inline-block; font-size: 0.8rem; padding: 2px 10px; border-radius: 10px;
+  background: var(--secundaria); color: #1F2A22; font-weight: 600;
+}
+.cartao h3 { margin: 0.5rem 0; }
+
+.cartao-dica { padding: 1.5rem; text-align: center; }
+.cartao-dica .icone { font-size: 2.5rem; }
+
+.sem-resultado { text-align: center; margin-top: 1rem; font-size: 1.1rem; }
+
+/* ---------- 11. Botões e formulários ---------- */
+.botao {
+  padding: 10px 20px; background: var(--primaria); color: var(--texto-botao);
+  border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.botao:hover { opacity: 0.9; }
+
+.formulario { display: flex; flex-direction: column; gap: 0.4rem; max-width: 600px; }
+.formulario input, .formulario textarea {
+  padding: 10px; font-size: 1rem; border: 2px solid var(--borda); border-radius: 8px;
+  background: var(--superficie); color: var(--texto); font-family: inherit;
+}
+.formulario .botao { margin-top: 1rem; align-self: flex-start; }
+.aviso { font-weight: 600; min-height: 1.5em; }
+
+/* ---------- 12. Modal ---------- */
+.modal {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.modal[hidden] { display: none; }
+.modal-caixa {
+  background: var(--superficie); color: var(--texto); padding: 2rem;
+  border-radius: 14px; max-width: 450px; width: 90%; position: relative;
+}
+.modal-caixa ul { padding-left: 1.2rem; }
+.fechar { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--texto); }
+
+/* ---------- 13. Login ---------- */
+.caixa-login {
+  max-width: 420px; margin: 3rem auto; padding: 2rem;
+  background: var(--superficie); border-radius: 14px; border: 1px solid var(--borda);
+}
+.dica-login { margin: 1rem 0; font-size: 0.9rem; }
+
+/* ---------- 14. Rodapé ---------- */
+.rodape {
+  background: var(--primaria); color: var(--texto-botao);
+  text-align: center; padding: 1.5rem; margin-top: 3rem;
+}
+.rodape a { color: var(--texto-botao); }
+
+/* ---------- 15. Responsivo (celular) ---------- */
+@media (max-width: 600px) {
+  .cabecalho { justify-content: center; }
+  .slide figcaption { font-size: 1rem; }
+}

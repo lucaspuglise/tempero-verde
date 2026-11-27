@@ -1,0 +1,11 @@
+{
+  "name": "tempero-verde",
+  "version": "2.0.0",
+  "description": "Site de receitas - Projeto Final de Desenvolvimento de Interfaces (versão intermediária)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "MIT"
+}
