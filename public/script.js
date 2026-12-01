@@ -1,26 +1,19 @@
-// =========================================
-// TEMPERO VERDE - script.js (versão final)
-// Este arquivo é usado no index.html e no login.html.
-// Cada bloco confere se o elemento existe na página antes de usar.
-// =========================================
 
-// Endereço base das fotos (Wikimedia Commons, licenças livres)
 const BASE_FOTOS = "https://commons.wikimedia.org/wiki/Special:FilePath/";
 
 function enderecoFoto(arquivo, largura) {
   return BASE_FOTOS + encodeURIComponent(arquivo) + "?width=" + largura;
 }
 
-// ---------- 0. FOTO RESERVA ----------
-// Se alguma foto não carregar (ex.: sem internet), mostra uma imagem local no lugar.
+
 document.addEventListener("error", function (e) {
   const img = e.target;
   if (img.tagName === "IMG" && !img.src.includes("img/reserva.svg")) {
     img.src = "img/reserva.svg";
   }
-}, true); // "true" faz o evento ser capturado mesmo vindo das imagens
+}, true);
 
-// ---------- 1. MODO CLARO / ESCURO ----------
+//MODO CLARO / ESCURO
 const btnTema = document.getElementById("btnTema");
 
 if (localStorage.getItem("tema") === "escuro") {
@@ -35,7 +28,7 @@ btnTema.addEventListener("click", function () {
   localStorage.setItem("tema", escuro ? "escuro" : "claro");
 });
 
-// ---------- 2. ABA DE ACESSIBILIDADE ----------
+// ABA DE ACESSIBILIDADE
 const btnAcess = document.getElementById("btnAcess");
 if (btnAcess) {
   const painel = document.getElementById("painelAcess");
@@ -73,7 +66,7 @@ if (btnAcess) {
   });
 }
 
-// ---------- 3. CARROSSEL ----------
+//CARROSSEL
 const slides = document.querySelectorAll(".slide");
 if (slides.length > 0) {
   const bolinhas = document.getElementById("bolinhas");
@@ -115,7 +108,7 @@ if (slides.length > 0) {
   }, 5000);
 }
 
-// ---------- 4. RECEITAS (CARTÕES + PESQUISA + ABAS + FAVORITAS) ----------
+//4. RECEITAS (CARTÕES + PESQ -- UISA + ABAS + FAVORITAS)
 const listaCartoes = document.getElementById("listaCartoes");
 if (listaCartoes) {
   let receitas = [];
@@ -207,7 +200,7 @@ if (listaCartoes) {
     link.addEventListener("click", function () { escolherCategoria(link.dataset.irCategoria); });
   });
 
-  // ---------- 5. MODAL COM A RECEITA COMPLETA ----------
+  // 5. MODAL COM A RECEITA COMPLETA
   const modal = document.getElementById("modal");
   let botaoQueAbriu = null;
 
@@ -237,7 +230,7 @@ if (listaCartoes) {
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharModal(); });
 }
 
-// ---------- 6. ABAS DA RECEITA DA SEMANA ----------
+//6. ABAS DA RECEITA DA SEMANA
 document.querySelectorAll(".aba-semana").forEach(function (aba) {
   aba.addEventListener("click", function () {
     document.querySelectorAll(".painel-semana").forEach(function (p) { p.hidden = true; });
@@ -251,7 +244,7 @@ document.querySelectorAll(".aba-semana").forEach(function (aba) {
   });
 });
 
-// ---------- 7. FORMULÁRIO DE CONTATO ----------
+// 7. FORMULÁRIO DE CONTATO
 const formContato = document.getElementById("formContato");
 if (formContato) {
   formContato.addEventListener("submit", function (e) {
@@ -284,7 +277,7 @@ if (formContato) {
   });
 }
 
-// ---------- 8. LOGIN ----------
+//LOGIN
 const formLogin = document.getElementById("formLogin");
 if (formLogin) {
   formLogin.addEventListener("submit", function (e) {
@@ -317,7 +310,7 @@ if (formLogin) {
   });
 }
 
-// ---------- 9. SAUDAÇÃO NO CABEÇALHO (depois do login) ----------
+//9. SAUDAÇÃO NO CABEÇALHO (depois do login)
 const saudacao = document.getElementById("saudacao");
 if (saudacao) {
   const usuario = localStorage.getItem("usuario");

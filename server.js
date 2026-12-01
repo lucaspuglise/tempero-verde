@@ -1,8 +1,6 @@
-// =========================================
 // TEMPERO VERDE - Servidor em Node.js (versão final)
 // Usa só módulos que já vêm com o Node (http, fs, path).
 // Para rodar: npm start   →   abrir http://localhost:3000
-// =========================================
 
 const http = require("http");
 const fs = require("fs");
@@ -11,7 +9,7 @@ const path = require("path");
 const PORTA = 3000;
 const PASTA_PUBLICA = path.join(__dirname, "public");
 
-// ---------- "Banco de dados" de receitas ----------
+// "Banco de dados" de receitas
 // "foto" é o nome do arquivo no Wikimedia Commons (fotos com licença livre).
 const receitas = [
   {
@@ -112,12 +110,12 @@ function lerCorpo(req, callback) {
 }
 
 const servidor = http.createServer(function (req, res) {
-  // ----- ROTA 1: lista de receitas -----
+  //ROTA 1: lista de receitas
   if (req.url === "/api/receitas" && req.method === "GET") {
     return enviarJSON(res, 200, receitas);
   }
 
-  // ----- ROTA 2: formulário de contato (salva em mensagens.json) -----
+  //ROTA 2: formulário de contato (salva em mensagens.json)
   if (req.url === "/api/contato" && req.method === "POST") {
     return lerCorpo(req, function (dados) {
       if (!dados || !dados.nome || !dados.email || !dados.mensagem) {
@@ -133,7 +131,7 @@ const servidor = http.createServer(function (req, res) {
     });
   }
 
-  // ----- ROTA 3: login (usuário de teste) -----
+  //ROTA 3: login (usuário de teste)
   if (req.url === "/api/login" && req.method === "POST") {
     return lerCorpo(req, function (dados) {
       if (dados && dados.usuario === "aluno@email.com" && dados.senha === "1234") {
@@ -144,7 +142,7 @@ const servidor = http.createServer(function (req, res) {
     });
   }
 
-  // ----- ARQUIVOS DO SITE (html, css, js, imagens) -----
+  //[ARQUIVOS DO SITE (html, css, js, imagens)
   const caminhoUrl = req.url === "/" ? "/index.html" : req.url.split("?")[0];
   const arquivo = path.join(PASTA_PUBLICA, path.normalize(caminhoUrl));
 
