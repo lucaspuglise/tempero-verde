@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tempero Verde - O caderno de receitas da casa</title>
+  <title>Tempero Verde - O caderno de receitas da nossa cozinha</title>
+  <meta name="description" content="Receitas caseiras com ingredientes, modo de preparo, dicas e favoritas.">
   <!-- Fontes do Google: Caveat (letra de mão) e Nunito (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
@@ -21,7 +22,9 @@
       <a href="#galeria">Galeria</a>
       <a href="#dicas">Dicas</a>
       <a href="#contato">Contato</a>
-      <a href="login.html" class="nav-entrar">Entrar</a>
+      <a href="login.html" class="nav-entrar" id="linkEntrar">Entrar</a>
+      <span id="saudacao" class="saudacao" hidden></span>
+      <button id="btnSair" class="nav-entrar botao-sair" hidden>Sair</button>
     </nav>
     <button id="btnTema" class="botao-tema" aria-label="Alternar modo claro/escuro">🌙</button>
   </header>
@@ -51,31 +54,32 @@
       <!-- CARROSSEL DE IMAGENS -->
       <div class="carrossel" aria-label="Destaques">
         <figure class="slide ativo">
-          <img src="img/slide1.svg" alt="Ilustração de salada com abacate">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Salad_platter.jpg?width=900" alt="Travessa de salada com folhas, pepino, tomate-cereja e azeitonas">
           <figcaption>Leves e saudáveis</figcaption>
         </figure>
         <figure class="slide">
-          <img src="img/slide2.svg" alt="Ilustração de bolo com morangos">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Creme_Caramel.jpg?width=900" alt="Pudim com calda de caramelo em um prato">
           <figcaption>Doces de domingo</figcaption>
         </figure>
         <figure class="slide">
-          <img src="img/slide3.svg" alt="Ilustração de sopa de legumes">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lasagne_-_stonesoup.jpg?width=900" alt="Pedaço de lasanha servido em prato branco">
           <figcaption>Pratos quentinhos</figcaption>
         </figure>
         <button class="seta anterior" id="anterior" aria-label="Slide anterior">‹</button>
         <button class="seta proximo" id="proximo" aria-label="Próximo slide">›</button>
         <div class="bolinhas" id="bolinhas"></div>
+        <button class="pausar" id="pausar" aria-label="Pausar troca automática de slides">⏸</button>
       </div>
     </section>
 
     <!-- RECEITAS: PESQUISA + ABAS + CARTÕES (fichas de receita) -->
     <section id="receitas" class="secao">
       <h2>Encontre sua próxima receita</h2>
-      <p class="subtitulo">Pesquise pelo nome ou escolha uma categoria.</p>
+      <p class="subtitulo">Pesquise pelo nome da receita ou por um ingrediente que você tem em casa.</p>
 
       <div class="busca">
         <label for="pesquisa" class="visualmente-oculto">Pesquisar receita</label>
-        <input type="search" id="pesquisa" placeholder="🔍 Ex.: bolo, salada...">
+        <input type="search" id="pesquisa" placeholder="🔍 Ex.: lasanha, tomate, queijo...">
       </div>
 
       <div class="abas" role="tablist" aria-label="Categorias">
@@ -86,18 +90,20 @@
         <button class="aba" data-categoria="favoritas" role="tab" aria-selected="false">❤️ Favoritas</button>
       </div>
 
+      <p id="contador" class="contador" aria-live="polite"></p>
       <div id="listaCartoes" class="grade"></div>
-      <p id="semResultado" class="sem-resultado" hidden>Nenhuma receita com esse nome. Tente outra palavra ou escolha "Todas".</p>
+      <p id="semResultado" class="sem-resultado" hidden>Nenhuma receita encontrada. Tente outra palavra ou escolha "Todas".</p>
     </section>
 
     <!-- RECEITA DA SEMANA: ABAS DE CONTEÚDO -->
     <section id="semana" class="secao semana">
       <div class="semana-imagem">
-        <img src="img/bolo.svg" alt="Ilustração de bolo de cenoura">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pao_de_queijo.jpg?width=600" alt="Pães de queijo dourados">
         <span class="selo">Receita da semana</span>
       </div>
       <div class="semana-texto">
-        <h2>Bolo de cenoura com cobertura de chocolate</h2>
+        <h2>Pão de queijo mineiro</h2>
+        <p class="semana-info">⏱️ 45 min · 🍽️ 25 unidades · Fácil</p>
         <div class="abas abas-semana" role="tablist" aria-label="Partes da receita">
           <button class="aba-semana ativa" data-painel="painel-ingredientes" role="tab" aria-selected="true">Ingredientes</button>
           <button class="aba-semana" data-painel="painel-preparo" role="tab" aria-selected="false">Modo de preparo</button>
@@ -105,24 +111,26 @@
         </div>
         <div id="painel-ingredientes" class="painel-semana" role="tabpanel">
           <ul class="lista-pontilhada">
-            <li>3 cenouras médias</li>
-            <li>3 ovos</li>
-            <li>1 xícara de óleo</li>
-            <li>2 xícaras de açúcar</li>
-            <li>2 xícaras de farinha de trigo</li>
-            <li>1 colher (sopa) de fermento</li>
+            <li>500 g de polvilho azedo</li>
+            <li>1 xícara de leite</li>
+            <li>1/2 xícara de óleo</li>
+            <li>2 ovos</li>
+            <li>200 g de queijo meia-cura ralado</li>
+            <li>1 colher (chá) de sal</li>
           </ul>
         </div>
         <div id="painel-preparo" class="painel-semana" role="tabpanel" hidden>
           <ol class="passos">
-            <li>Bata no liquidificador as cenouras, os ovos e o óleo.</li>
-            <li>Misture com o açúcar e a farinha em uma tigela.</li>
-            <li>Adicione o fermento e mexa devagar.</li>
-            <li>Asse em forno a 180 °C por cerca de 40 minutos.</li>
+            <li>Ferva o leite com o óleo e o sal.</li>
+            <li>Despeje sobre o polvilho e misture bem até escaldar.</li>
+            <li>Espere amornar e junte os ovos, um de cada vez.</li>
+            <li>Acrescente o queijo e sove até a massa ficar lisa.</li>
+            <li>Faça bolinhas com as mãos untadas de óleo.</li>
+            <li>Asse a 200 °C por cerca de 25 minutos, até dourar.</li>
           </ol>
         </div>
         <div id="painel-dica" class="painel-semana" role="tabpanel" hidden>
-          <p class="nota">Faça o teste do palito: espete no meio do bolo. Se sair limpo, está pronto!</p>
+          <p class="nota">Congele as bolinhas cruas em uma assadeira e depois guarde em um saco. É só assar direto do congelador!</p>
         </div>
       </div>
     </section>
@@ -132,12 +140,12 @@
       <h2>Da nossa cozinha</h2>
       <p class="subtitulo">Ingredientes que mais usamos nas receitas.</p>
       <div class="galeria">
-        <figure><img src="img/galeria1.svg" alt="Tomate"><figcaption>Tomate</figcaption></figure>
-        <figure><img src="img/galeria2.svg" alt="Queijo"><figcaption>Queijo</figcaption></figure>
-        <figure><img src="img/galeria3.svg" alt="Pão"><figcaption>Pão</figcaption></figure>
-        <figure><img src="img/galeria4.svg" alt="Azeitona"><figcaption>Azeitona</figcaption></figure>
-        <figure><img src="img/galeria5.svg" alt="Limão"><figcaption>Limão</figcaption></figure>
-        <figure><img src="img/galeria6.svg" alt="Pimenta"><figcaption>Pimenta</figcaption></figure>
+        <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bright_red_tomato_and_cross_section02.jpg?width=600" alt="Tomate inteiro e cortado ao meio" loading="lazy"><figcaption>Tomate</figcaption></figure>
+        <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lemon_-_whole_and_split.jpg?width=600" alt="Limão inteiro e cortado" loading="lazy"><figcaption>Limão</figcaption></figure>
+        <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Olivesfromjordan.jpg?width=600" alt="Azeitonas no pé" loading="lazy"><figcaption>Azeitona</figcaption></figure>
+        <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Red_capsicum_and_cross_section.jpg?width=600" alt="Pimentão vermelho inteiro e cortado" loading="lazy"><figcaption>Pimentão</figcaption></figure>
+        <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Capsicum_-_red_chili_chilli_-_piment_rouge_-_roter_Chili_01.jpg?width=600" alt="Pimenta vermelha" loading="lazy"><figcaption>Pimenta</figcaption></figure>
+        <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Banana-Single.jpg?width=600" alt="Banana madura" loading="lazy"><figcaption>Banana</figcaption></figure>
       </div>
     </section>
 
@@ -197,10 +205,19 @@
   <div id="modal" class="modal" hidden>
     <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
       <button id="fecharModal" class="fechar" aria-label="Fechar">✕</button>
+      <img id="modalFoto" class="modal-foto" src="" alt="">
       <h2 id="modalTitulo"></h2>
-      <p id="modalTempo"></p>
-      <h3>Ingredientes</h3>
-      <ul id="modalIngredientes" class="lista-pontilhada"></ul>
+      <p id="modalInfo" class="semana-info"></p>
+      <div class="modal-colunas">
+        <div>
+          <h3>Ingredientes</h3>
+          <ul id="modalIngredientes" class="lista-pontilhada"></ul>
+        </div>
+        <div>
+          <h3>Modo de preparo</h3>
+          <ol id="modalPreparo" class="passos"></ol>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -209,7 +226,7 @@
     <div class="rodape-colunas">
       <div>
         <p class="rodape-logo">Tempero Verde</p>
-        <p>O caderno de receitas da nossa cozinha. Projeto Final de Desenvolvimento de Interfaces 2026.</p>
+        <p>O caderno de receitas da nossa cozinha. Projeto Final de Desenvolvimento de Interfaces 2/2026.</p>
       </div>
       <div>
         <h3>Navegue</h3>
@@ -223,21 +240,31 @@
       <div>
         <h3>Categorias</h3>
         <ul>
-          <li>Doces</li>
-          <li>Salgados</li>
-          <li>Vegetarianos</li>
+          <li><a href="#receitas" data-ir-categoria="doce">Doces</a></li>
+          <li><a href="#receitas" data-ir-categoria="salgado">Salgados</a></li>
+          <li><a href="#receitas" data-ir-categoria="vegetariano">Vegetarianos</a></li>
         </ul>
       </div>
       <div>
         <h3>Siga a gente</h3>
         <p class="redes">
-          <a href="#" aria-label="Instagram">📷</a>
-          <a href="#" aria-label="YouTube">▶️</a>
-          <a href="#" aria-label="Pinterest">📌</a>
+          <a href="https://www.instagram.com" aria-label="Instagram (abre em nova aba)" target="_blank" rel="noopener">📷</a>
+          <a href="https://www.youtube.com" aria-label="YouTube (abre em nova aba)" target="_blank" rel="noopener">▶️</a>
+          <a href="https://www.pinterest.com" aria-label="Pinterest (abre em nova aba)" target="_blank" rel="noopener">📌</a>
         </p>
       </div>
     </div>
-    <p class="rodape-final">&copy; 2026 Tempero Verde. Feito com HTML, CSS, JavaScript e Node.js.</p>
+    <details class="creditos">
+      <summary>Créditos das fotos</summary>
+      <p>Todas as fotos vêm do <a href="https://commons.wikimedia.org">Wikimedia Commons</a> e têm licença livre (Creative Commons ou domínio público).
+      O autor e a licença de cada foto estão na página do arquivo:
+      Pao_de_queijo.jpg, Greek_salad.jpg, Lasagne_-_stonesoup.jpg (jules / stonesoup, CC BY 2.0), BrigadeiroBrazil.jpg,
+      Asparagus_soup_(spargelsuppe).jpg, PancakesWithSyrup.jpg (Renee Comet, domínio público), Creme_Caramel.jpg (LoopZilla, CC BY-SA 1.0),
+      Caprese_salad_in_hk.jpg, Salad_platter.jpg e Bright_red_tomato_and_cross_section02.jpg e Red_capsicum_and_cross_section.jpg (Fir0002),
+      Lemon_-_whole_and_split.jpg (Ivar Leidus), Olivesfromjordan.jpg (Nickfraser), Capsicum_-_red_chili_chilli_-_piment_rouge_-_roter_Chili_01.jpg (Norbert Nagel, CC BY-SA 3.0)
+      e Banana-Single.jpg.</p>
+    </details>
+    <p class="rodape-final">&copy; 2026 Tempero Verde · Lucas Puglise de Carvalho · Feito com HTML, CSS, JavaScript e Node.js.</p>
   </footer>
 
   <script src="script.js"></script>
